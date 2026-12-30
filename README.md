@@ -16,4 +16,4 @@ EdgeOne Makers 反向代理项目：把 `https://goclick.cc.cd` 的请求转发�
 ## 说明
 
 - 边缘函数请求体上限 1MB，Worker 端已支持分片上传（管理页自动按 512KB 分片）
-- 代理会把 EdgeOne 的 `request.eo.clientIp` / `request.eo.geo` 转成 `X-Real-IP`、`X-Geo-*` 头传给 Worker
+- 代理会把 EdgeOne 的 `request.eo.clientIp` / `request.eo.geo` 转成 `X-Proxy-Client-IP`、`X-Geo-*` 头传给 Worker（不用 `X-Real-IP`，因为 Cloudflare 会覆盖它）
