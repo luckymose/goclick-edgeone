@@ -14,6 +14,7 @@ function buildHeaders(request, env) {
 
   for (const name of [
     "x-proxy-key",
+    "x-proxy-client-ip",
     "x-real-ip",
     "x-geo-country",
     "x-geo-region",
@@ -29,7 +30,8 @@ function buildHeaders(request, env) {
   headers.delete("content-length");
   headers.delete("accept-encoding");
 
-  if (ip) headers.set("X-Real-IP", ip);
+  // 注意：Cloudflare 会用自己的值覆盖 X-Real-IP，所以用自定义头传递真实客户端 IP
+  if (ip) headers.set("X-Proxy-Client-IP", ip);
   if (env && env.PROXY_KEY) headers.set("X-Proxy-Key", String(env.PROXY_KEY));
 
   const setIf = (name, value) => {
